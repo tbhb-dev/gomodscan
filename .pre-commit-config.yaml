@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright Tony Burns
 
-# Git hooks for this clone, installed by `tbhbdev alpha install`. The lint
+# Git hooks for this clone, installed by `tbhbdev install`. The lint
 # and format hooks call the Bazel-pinned tools through the bazel_env shims in
 # .bazel_env/bin (`bazel run //:bazel_env` builds them), never `bazel run`, so
 # a running build's server lock can't stall a commit. They are the fast per-file
@@ -37,7 +37,7 @@ repos:
         entry: .bazel_env/bin/gitleaks git --pre-commit --staged --redact --no-banner --config .gitleaks.toml
         pass_filenames: false
       # The commit message: secrets, then the Conventional Commits header.
-      # These run from tbhbdev alpha's plain commit-msg hook, which chains prek's
+      # These run from tbhbdev's plain commit-msg hook, which chains prek's
       # commit-msg stage after the identity check.
       - id: gitleaks-commit-msg
         name: gitleaks (commit message)
@@ -93,8 +93,8 @@ repos:
         language: system
         entry: .bazel_env/bin/editorconfig-checker -config .editorconfig-checker.json
 
-  # Agent identity, from `tbhbdev alpha identity`. Only stamp-docs runs under
-  # prek: `tbhbdev alpha install` installs the trailer, check and consume
+  # Agent identity, from `tbhbdev identity`. Only stamp-docs runs under
+  # prek: `tbhbdev install` installs the trailer, check and consume
   # hooks (prepare-commit-msg, commit-msg, post-commit) as plain git hooks,
   # because prek stashes unstaged changes around every stage and fails a hook
   # when the work tree changes while it runs, which a concurrent agent's edit
@@ -109,7 +109,7 @@ repos:
       - id: agent-identity-stamp-docs
         name: agent identity stamp docs
         language: system
-        entry: tbhbdev alpha identity stamp-docs
+        entry: tbhbdev identity stamp-docs
         stages: [pre-commit]
         types: [markdown]
         pass_filenames: false
