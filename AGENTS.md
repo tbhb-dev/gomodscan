@@ -63,7 +63,7 @@ Tests read their inputs from `testdata/` directories. The `vendormod` fixture `t
 
 ## Commands
 
-Bazel pins every tool and runs every check. The only things [mise](https://mise.jdx.dev) installs are `bazelisk` and `prek`, which runs the git hooks, at the versions `mise.toml` and `mise.lock` pin. A fresh worktree needs `mise install`, then `bazelisk run //:bazel_env` for the tool shims, while `tbhbdev alpha install` runs once per machine for the user-level harness hooks, whose session start hook installs the clone's git hooks in every worktree, a new one included.
+Bazel pins every tool and runs every check. The only things [mise](https://mise.jdx.dev) installs are `bazelisk` and `prek`, which runs the git hooks, at the versions `mise.toml` and `mise.lock` pin. A fresh worktree needs `mise install`, then `bazelisk run //:bazel_env` for the tool shims, while `tbhbdev install` runs once per machine for the user-level harness hooks, whose session start hook installs the clone's git hooks in every worktree, a new one included.
 
 | Command | Purpose |
 | --- | --- |
@@ -96,7 +96,7 @@ Change only the files the task needs, and stage paths by name. Run `bazelisk tes
 
 Write each Markdown paragraph on one line. `rumdl`, Vale and cspell check the Markdown and the Go comments, so keep the prose plain.
 
-Commit messages follow Conventional Commits, as `cog.toml` configures. `cog` writes `CHANGELOG.md` from them. The `tbhbdev alpha` hooks stamp the attribution trailers and guard the `gh pr` commands. Open and merge pull requests with `tbhbdev alpha pr` and `tbhbdev alpha merge`. The stamp-docs hook runs `tbhbdev alpha identity stamp-docs`.
+Commit messages follow Conventional Commits, as `cog.toml` configures. `cog` writes `CHANGELOG.md` from them. The `tbhbdev` hooks stamp the attribution trailers and guard the `gh pr` commands. Open and merge pull requests with `tbhbdev pr` and `tbhbdev merge`. The stamp-docs hook runs `tbhbdev identity stamp-docs`.
 
 ## Identities
 
