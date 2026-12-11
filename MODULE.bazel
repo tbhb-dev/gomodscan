@@ -21,27 +21,54 @@ register_toolchains(
 )
 
 # Shared lint, format and test rules, with default tool pins. Not on the BCR
-# yet, so it comes from Git, pinned to a commit on the rules repository's main
-# branch. Both tbhb_rules* modules move together. Local development
-# points at a clone instead, with
-# `common --override_module=tbhb_rules=../rules` in .bazelrc.user.
+# yet, so they come from a tagged release of lib/rules in tbhb-dev/tbhbdev.
+# The tbhb_rules* modules share one archive, so the URL, the prefix and the
+# integrity move together. Compute the integrity as lib/rules/README.md says.
+# Local development points at a clone instead, with
+# `common --override_module=tbhb_rules=../tbhbdev/lib/rules` in .bazelrc.user.
+rules_url = "https://github.com/tbhb-dev/tbhbdev/archive/refs/tags/lib/rules/v0.1.118.tar.gz"
+
+rules_prefix = "tbhbdev-lib-rules-v0.1.118/lib/rules"
+
+rules_integrity = "sha256-OsQk7a9X//K0GOIKbv+1hzWpf+BbdgczbgaZ3WsXGwA="
+
 bazel_dep(name = "tbhb_rules", version = "0.0.0", dev_dependency = True)
-git_override(
+archive_override(
     module_name = "tbhb_rules",
-    commit = "5f0153d29237c5f36c1b2b98e7c3e7e2dd3abc52",
-    remote = "https://github.com/tbhb-dev/rules.git",
+    integrity = rules_integrity,
+    strip_prefix = rules_prefix,
+    urls = [rules_url],
+)
+
+# tbhb_rules uses Python for its own checks, and its override of
+# tbhb_rules_python binds only when it is the root, so resolve it here.
+bazel_dep(name = "tbhb_rules_python", version = "0.0.0", dev_dependency = True)
+archive_override(
+    module_name = "tbhb_rules_python",
+    integrity = rules_integrity,
+    strip_prefix = rules_prefix + "/python",
+    urls = [rules_url],
 )
 
 # The Go checks (golangci-lint, deadcode, go-arch-lint, go mod tidy and the
-# golangci-lint formatter), a nested module of the same repository. Same pin
+# golangci-lint formatter), a nested module of the same archive. Same pin
 # as tbhb_rules; locally,
-# `common --override_module=tbhb_rules_go=../rules/go`.
+# `common --override_module=tbhb_rules_go=../tbhbdev/lib/rules/go`.
 bazel_dep(name = "tbhb_rules_go", version = "0.0.0", dev_dependency = True)
-git_override(
+archive_override(
     module_name = "tbhb_rules_go",
-    commit = "5f0153d29237c5f36c1b2b98e7c3e7e2dd3abc52",
-    remote = "https://github.com/tbhb-dev/rules.git",
-    strip_prefix = "go",
+    integrity = rules_integrity,
+    strip_prefix = rules_prefix + "/go",
+    urls = [rules_url],
+)
+
+# tbhb_rules_go requires golang.org/x/tools v0.53.0, which rules_go 0.65.0's
+# nogo driver doesn't build against. Backport the rules_go #4791 fix, as
+# tbhb-dev/tbhbdev does. Remove the patch when a rules_go release has it.
+single_version_override(
+    module_name = "rules_go",
+    patch_strip = 1,
+    patches = ["//:rules_go_nogo.patch"],
 )
 
 # Dev dependencies: tooling that only this workspace needs.
