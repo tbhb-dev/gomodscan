@@ -7,9 +7,9 @@
   // The presets track the main branch of tbhb-dev/tbhbdev (lib/renovate-config),
   // pinned by commit; Renovate bumps the pins (the "renovate-config" group).
   extends: [
-    "github>tbhb-dev/tbhbdev//lib/renovate-config/default.json5#be1c18c6ee7c57e8407f8988d1d42e265333c28d", // main
-    "github>tbhb-dev/tbhbdev//lib/renovate-config/bazel.json5#be1c18c6ee7c57e8407f8988d1d42e265333c28d", // main
-    "github>tbhb-dev/tbhbdev//lib/renovate-config/go.json5#be1c18c6ee7c57e8407f8988d1d42e265333c28d", // main
+    "github>tbhb-dev/tbhbdev//lib/renovate-config/default.json5#6410cb79751f7e3c9d9ae66ba43fd24f9085b8c3", // main
+    "github>tbhb-dev/tbhbdev//lib/renovate-config/bazel.json5#6410cb79751f7e3c9d9ae66ba43fd24f9085b8c3", // main
+    "github>tbhb-dev/tbhbdev//lib/renovate-config/go.json5#6410cb79751f7e3c9d9ae66ba43fd24f9085b8c3", // main
   ],
 
   // The Go module and Bazel pins are covered by the presets. The one
