@@ -21,6 +21,6 @@ permissions:
 jobs:
   validate:
     # yamllint disable-line rule:line-length
-    uses: tbhb-dev/tbhbdev/.github/workflows/renovate-config-validator.yaml@1993794668352d6a22d67ae6641433f314d2c027  # main
+    uses: tbhb-dev/tbhbdev/.github/workflows/renovate-config-validator.yaml@9f0e67e0d04542401cef974018ccd8f2636f0778  # main
     with:
       configs: .github/renovate.json5

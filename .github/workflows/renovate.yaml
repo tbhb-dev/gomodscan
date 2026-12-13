@@ -33,7 +33,7 @@ permissions:
 
 jobs:
   renovate:
-    uses: tbhb-dev/tbhbdev/.github/workflows/renovate-reusable.yaml@1993794668352d6a22d67ae6641433f314d2c027  # main
+    uses: tbhb-dev/tbhbdev/.github/workflows/renovate-reusable.yaml@9f0e67e0d04542401cef974018ccd8f2636f0778  # main
     with:
       # Push and schedule runs are real runs; manual runs default to a dry run.
       dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
