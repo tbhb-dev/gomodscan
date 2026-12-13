@@ -152,8 +152,8 @@ http_file(
     name = "vale_proselint",
     dev_dependency = True,
     downloaded_file_path = "proselint.zip",
-    sha256 = "e09f637e4a7beab802c3fb7c9259ec2b2f383fdd4b24b329e3fe50a715a45e67",
-    url = "https://github.com/errata-ai/proselint/releases/download/v0.4.0/proselint.zip",
+    sha256 = "f9b2145d8c2b2a45c11cfe136c5f14566e2cf83f0c2d5a23b83559590d7bf256",
+    url = "https://github.com/errata-ai/proselint/releases/download/v0.4.1/proselint.zip",
 )
 
 http_file(
