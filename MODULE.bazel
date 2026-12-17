@@ -144,8 +144,8 @@ http_file(
     name = "vale_write_good",
     dev_dependency = True,
     downloaded_file_path = "write-good.zip",
-    sha256 = "349c27e2e88402356eeaa2517c8b51a65ebd3c482a745f5618dbcb2d65e2879f",
-    url = "https://github.com/errata-ai/write-good/releases/download/v0.5.1/write-good.zip",
+    sha256 = "3ad8526982566792504ca4dddd33a00c60903d9f57412c23a6cc2ea2433981a1",
+    url = "https://github.com/errata-ai/write-good/releases/download/v0.5.2/write-good.zip",
 )
 
 http_file(
