@@ -89,7 +89,6 @@ exceptions:
   - Markdown
   - Hunspell
   - PNAS
-  - CLAUDE.md
   - AGENTS.md
   - README
   - CHANGELOG

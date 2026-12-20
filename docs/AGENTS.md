@@ -6,11 +6,11 @@ Put a doc in `docs/` when it describes built, current behavior, or how to build,
 
 ## Format
 
-`docs/` is an OKF v0.2 bundle. Each Markdown file in it, except `index.md`, `AGENTS.md` and `CLAUDE.md`, starts with YAML frontmatter that validates against [frontmatter.schema.json](schemas/frontmatter.schema.json). The [frontmatter reference](reference/frontmatter.md) lists the fields. Markdown files elsewhere in the repository, outside hidden directories, use the same frontmatter. Root files such as `README.md`, and `AGENTS.md` or `CLAUDE.md` in any directory, have no frontmatter and no index entry, because GitHub and the harnesses read them verbatim.
+`docs/` is an OKF v0.2 bundle. Each Markdown file in it, except `index.md` and `AGENTS.md`, starts with YAML frontmatter that validates against [frontmatter.schema.json](schemas/frontmatter.schema.json). The [frontmatter reference](reference/frontmatter.md) lists the fields. Markdown files elsewhere in the repository, outside hidden directories, use the same frontmatter. Root files such as `README.md`, and `AGENTS.md` in any directory, have no frontmatter and no index entry, because GitHub and the harnesses read them verbatim.
 
 `index.md` is a reserved name. Only `docs/index.md` has frontmatter, and it holds only `okf_version: "0.2"`. List each doc in an `index.md`, one entry per line, in the form `* [Title](link) - description`, with a relative link. Use star markers in an index and dash markers elsewhere.
 
-Name files in lowercase kebab-case, apart from the conventional `AGENTS.md`, `CLAUDE.md`, and `README.md`. Link between docs with relative links, and make each one resolve.
+Name files in lowercase kebab-case, apart from the conventional `AGENTS.md` and `README.md`. Link between docs with relative links, and make each one resolve.
 
 ## Writing
 
