@@ -2,12 +2,12 @@
 description: The frontmatter fields of a Markdown file, their values, and how they map to commit trailers.
 generated:
   - role: generated
-    harness: claude-code:2.1.317
-    model: anthropic:claude-opus-5-5
-    effort: medium
-    surface: cli
-    session: sha-256-64:9a81126fe388f32e
-    at: "2026-11-03T07:02:48Z"
+    harness: codex:0.171.0
+    model: openai:gpt-6.3-astra
+    effort: low
+    surface: exec
+    session: sha-256-64:0525cc6d20ca9085
+    at: "2026-12-20T03:21:26Z"
 status: stable
 tags: [docs, frontmatter, schema]
 title: Frontmatter reference
@@ -16,7 +16,7 @@ type: Reference
 
 # Frontmatter reference
 
-Each Markdown file in the repository starts with a YAML frontmatter block, except a reserved `index.md`, the files at the repository root, and agent instruction files (`AGENTS.md`, `CLAUDE.md`) anywhere, which have none. [frontmatter.schema.json](../schemas/frontmatter.schema.json) is the JSON Schema (draft 2020-12) that defines it, and it rejects any field not listed below. `bazelisk test //:okf_docs_test` validates the files against it.
+Each Markdown file in the repository starts with a YAML frontmatter block, except a reserved `index.md`, the files at the repository root, and agent instruction files (`AGENTS.md`) anywhere, which have none. [frontmatter.schema.json](../schemas/frontmatter.schema.json) is the JSON Schema (draft 2020-12) that defines it, and it rejects any field not listed below. `bazelisk test //:okf_docs_test` validates the files against it.
 
 ## Document fields
 

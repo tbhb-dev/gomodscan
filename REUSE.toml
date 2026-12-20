@@ -70,7 +70,7 @@ SPDX-License-Identifier = "Apache-2.0"
 # Markdown that can't carry a header comment: OKF docs must open with their
 # frontmatter, and agent instruction files are read verbatim by the harnesses.
 [[annotations]]
-path = ["docs/**/*.md", "**/AGENTS.md", "**/CLAUDE.md"]
+path = ["docs/**/*.md", "**/AGENTS.md"]
 SPDX-FileCopyrightText = "Tony Burns"
 SPDX-License-Identifier = "Apache-2.0"
 
