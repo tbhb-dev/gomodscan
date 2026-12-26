@@ -136,8 +136,8 @@ http_file(
     name = "vale_google",
     dev_dependency = True,
     downloaded_file_path = "Google.zip",
-    sha256 = "251089bb29cc31fb604a763f54ef4fa00cd148a377af5e86bfa5dc4410bda524",
-    url = "https://github.com/errata-ai/Google/releases/download/v0.7.3/Google.zip",
+    sha256 = "b30d78b6a574c998dacb96a42c67b7820160ec570d8ea19dc2d322b227ca78f1",
+    url = "https://github.com/errata-ai/Google/releases/download/v0.8.0/Google.zip",
 )
 
 http_file(
