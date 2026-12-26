@@ -3,7 +3,7 @@ module go.tbhb.dev/gomodscan
 go 1.26.12
 
 require (
-	github.com/failsafe-go/failsafe-go v0.9.8
+	github.com/failsafe-go/failsafe-go v0.9.9
 	github.com/owenrumney/go-sarif/v3 v3.3.2
 	github.com/stretchr/testify v1.12.1
 )
