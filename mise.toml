@@ -28,4 +28,4 @@ _.path = [".bazel_env/bin"]
 [tools]
 bazelisk = "1.31.0"
 # Runs the git hooks that `tbhbdev install` installs.
-prek = "0.6.1"
+prek = "0.6.2"
